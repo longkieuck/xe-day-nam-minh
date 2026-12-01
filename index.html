@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAM MINH XE ĐẨY</title>
+<link rel="icon" type="image/png" href="StoreLogo.png">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #ff6b9d;
+  --primary-dark: #e25584;
+  --accent: #ffd166;
+  --accent-dark: #f4a261;
+  --text: #4a4a4a;
+  --text-light: #888888;
+  --white: #ffffff;
+  --bg: #fff8fb;
+  --border: #ffe4f0;
+  --shadow: 0 4px 20px rgba(255, 107, 157, 0.15);
+  --success: #4caf50;
+  --transition: all 0.3s ease;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', 'Nunito', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6; color: var(--text); background: var(--bg);
+  overflow-x: hidden;
+}
+
+/* Floating Icons */
+.floating-icons {
+  position: fixed; right: 15px; bottom: 120px;
+  display: flex; flex-direction: column; gap: 10px; z-index: 1000;
+}
+.floating-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--white);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  cursor: pointer; transition: var(--transition);
+}
+.floating-icon:hover {
+  transform: scale(1.1); box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+.floating-icon::after {
+  content: attr(data-label); position: absolute; right: 40px;
+  background: #333; color: white; padding: 6px 12px; border-radius: 6px;
+  font-size: 12px; white-space: nowrap; opacity: 0; visibility: hidden;
+  transition: var(--transition); pointer-events: none; box-shadow: var(--shadow);
+}
+.floating-icon:hover::after { opacity: 1; visibility: visible; }
+
+/* Header */
+header {
+  background: var(--white);
+  box-shadow: var(--shadow);
+  position: sticky; top: 0; z-index: 900;
+}
+.top-bar {
+  background: var(--primary);
+  color: var(--white);
+  padding: 6px 0; font-size: 13px;
+  display: flex; justify-content: center; gap: 25px;
+}
+.top-bar i { margin-right: 5px; color: var(--accent); }
+nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 4%; max-width: 1400px; margin: 0 auto;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--primary);
+}
+.logo img { height: 44px; width: auto; }
+.logo span { font-size: 20px; font-weight: 800; }
+.nav-menu { display: flex; gap: 25px; list-style: none; }
+.nav-menu a {
+  text-decoration: none; color: var(--text); font-weight: 600;
+  font-size: 15px; transition: var(--transition);
+}
+.nav-menu a:hover { color: var(--primary); }
+.nav-menu a.contact-btn {
+  background: var(--primary); color: white !important;
+  padding: 8px 20px; border-radius: 25px;
+}
+.nav-menu a.contact-btn:hover { background: var(--primary-dark); color: white !important; }
+.mobile-toggle { display: none; font-size: 24px; background: none; border: none; color: var(--primary); cursor: pointer; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white; padding: 90px 4% 70px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -40%; right: -10%;
+  width: 500px; height: 500px; background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+}
+.hero h1 {
+  font-size: 42px; margin-bottom: 18px; font-weight: 800;
+  position: relative; z-index: 1;
+}
+.hero p {
+  font-size: 18px; margin-bottom: 30px; opacity: 0.95;
+  max-width: 700px; margin-left: auto; margin-right: auto;
+  position: relative; z-index: 1;
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 45px;
+  margin-top: 45px; position: relative; z-index: 1;
+  flex-wrap: wrap;
+}
+.stat-item h3 { font-size: 30px; color: var(--accent); }
+.stat-item p { font-size: 15px; opacity: 0.9; }
+
+/* Company Intro */
+.company-intro { padding: 70px 4%; max-width: 1200px; margin: 0 auto; background: var(--white); }
+.section-header { text-align: center; margin-bottom: 45px; }
+.section-header h2 {
+  font-size: 30px; color: var(--primary); margin-bottom: 12px;
+}
+.section-header .underline {
+  width: 55px; height: 4px; background: var(--accent);
+  margin: 0 auto; border-radius: 2px;
+}
+.section-header p { color: var(--text-light); margin-top: 10px; }
+.company-content {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center;
+}
+.company-text h3 {
+  font-size: 24px; color: var(--primary); margin-bottom: 18px;
+}
+.company-text p {
+  margin-bottom: 16px; color: var(--text-light);
+}
+.company-text .feature-list { margin-top: 25px; }
+.company-text .feature-list li {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px; color: var(--text-light);
+}
+.company-text .feature-list i { color: var(--success); font-size: 16px; }
+.company-image { display: flex; justify-content: center; }
+.company-image img {
+  max-width: 100%; border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+/* Products Grid */
+.products-section { padding: 70px 4%; background: var(--bg); }
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px; max-width: 1200px; margin: 0 auto;
+}
+.product-card {
+  background: var(--white); border-radius: 24px;
+  overflow: hidden; box-shadow: var(--shadow);
+  transition: var(--transition); cursor: pointer;
+  border: 2px solid transparent;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(255, 107, 157, 0.2);
+  border-color: var(--accent);
+}
+.product-image {
+  height: 240px; overflow: hidden; position: relative;
+}
+.product-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: var(--transition);
+}
+.product-card:hover .product-image img { transform: scale(1.03); }
+.product-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--accent); color: #333;
+  padding: 5px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 700; z-index: 2;
+}
+.product-info { padding: 20px; }
+.product-info h3 {
+  font-size: 18px; margin-bottom: 10px; color: var(--primary);
+}
+.product-info p {
+  color: var(--text-light); margin-bottom: 16px; font-size: 14px;
+}
+.product-price {
+  font-size: 18px; font-weight: 800; color: var(--primary);
+  margin-bottom: 18px; display: block;
+}
+.product-btn {
+  display: inline-block; background: var(--primary);
+  color: white; padding: 11px 22px; border-radius: 12px;
+  text-decoration: none; font-weight: 600;
+  transition: var(--transition); width: 100%; text-align: center;
+}
+.product-btn:hover { background: var(--primary-dark); }
+
+/* Modal - Fixed layout */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9); z-index: 2000;
+  display: none; backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.modal-overlay.active { display: flex; align-items: center; justify-content: center; opacity: 1; }
+.modal {
+  width: 90%; max-width: 1000px;
+  height: 88vh; background: var(--white);
+  border-radius: 28px; overflow: hidden;
+  display: flex; flex-direction: column;
+  animation: modalSlide 0.35s ease;
+}
+@keyframes modalSlide {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  align-items: center; background: #fff;
+}
+.modal-header h2 { font-size: 22px; color: var(--primary); }
+.close-modal {
+  background: none; border: none;
+  font-size: 28px; color: var(--text-light);
+  cursor: pointer; line-height: 1;
+}
+.close-modal:hover { color: var(--primary); }
+.modal-body {
+  display: flex; flex: 1; overflow: hidden;
+}
+.modal-gallery {
+  flex: 0 0 55%; position: relative;
+  background: #111; display: flex;
+  align-items: center; justify-content: center;
+}
+.main-image {
+  width: 100%; height: 100%; object-fit: contain;
+  display: none; background: #000;
+}
+.main-image.active { display: block; }
+.carousel-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,0.9); border: none;
+  width: 44px; height: 44px; border-radius: 50%;
+  font-size: 20px; color: var(--primary);
+  cursor: pointer; z-index: 10;
+  box-shadow: var(--shadow); transition: var(--transition);
+}
+.carousel-btn:hover { background: var(--white); transform: translateY(-50%) scale(1.1); }
+.carousel-btn.prev { left: 15px; }
+.carousel-btn.next { right: 15px; }
+.thumbnail-bar {
+  width: 55px; background: #111;
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 8px; overflow-y: auto;
+}
+.thumbnail {
+  width: 100%; height: 55px; object-fit: cover;
+  border-radius: 8px; cursor: pointer;
+  opacity: 0.5; transition: var(--transition);
+  border: 2px solid transparent;
+}
+.thumbnail.active { opacity: 1; border-color: var(--accent); }
+.modal-details {
+  padding: 24px; overflow-y: auto;
+  flex: 1; max-height: 100%;
+}
+.modal-details h2 {
+  font-size: 24px; color: var(--primary);
+  margin-bottom: 14px;
+}
+.modal-details .price {
+  font-size: 22px; font-weight: 800; color: var(--primary);
+  margin-bottom: 18px; display: block;
+}
+.modal-details p {
+  color: var(--text-light); margin-bottom: 16px;
+  line-height: 1.7; font-size: 15px;
+}
+.specs {
+  background: #fef7fa; padding: 18px;
+  border-radius: 14px; margin-bottom: 22px;
+  border: 1px solid var(--border);
+}
+.specs h4 {
+  color: var(--primary); margin-bottom: 12px;
+  font-size: 15px;
+}
+.specs table { width: 100%; border-collapse: collapse; }
+.specs td {
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.specs td:first-child {
+  color: var(--text-light); width: 45%;
+}
+.contact-actions {
+  display: flex; gap: 10px;
+  margin-top: 22px;
+}
+.contact-btn {
+  flex: 1; padding: 13px; border-radius: 12px;
+  text-decoration: none; font-weight: 700;
+  text-align: center; transition: var(--transition);
+  display: flex; align-items: center;
+  justify-content: center; gap: 8px; font-size: 14px;
+}
+.contact-btn.zalo { background: #ea5353; color: white; }
+.contact-btn.facebook { background: #3b5998; color: white; }
+.contact-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+/* Feedback */
+.feedback-section { padding: 70px 4%; background: var(--white); }
+.feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px; max-width: 1200px; margin: 0 auto;
+}
+.feedback-card {
+  background: #fef7fa; border-radius: 24px;
+  padding: 26px; position: relative;
+  border: 1px solid var(--border);
+}
+.feedback-rating {
+  color: var(--accent); font-size: 20px;
+  margin-bottom: 14px;
+}
+.feedback-text {
+  color: var(--text-light); font-style: italic;
+  margin-bottom: 20px; line-height: 1.7;
+  font-size: 14px;
+}
+.feedback-author {
+  display: flex; align-items: center; gap: 12px;
+}
+.feedback-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%; object-fit: cover;
+}
+.feedback-author-info h4 {
+  font-size: 15px; color: var(--primary);
+}
+.feedback-author-info p {
+  font-size: 12px; color: var(--text-light);
+}
+.feedback-image {
+  position: absolute; bottom: -30px; right: 20px;
+  width: 55px; height: 55px;
+  border-radius: 50%; object-fit: cover;
+  border: 4px solid var(--white);
+  box-shadow: var(--shadow);
+}
+
+/* Footer */
+footer {
+  background: #2d2d4a; color: #eee;
+  padding: 60px 4% 35px;
+}
+.footer-content {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 35px;
+}
+.footer-brand h3 {
+  font-size: 22px; margin-bottom: 14px;
+  color: var(--accent);
+}
+.footer-brand p {
+  opacity: 0.85; line-height: 1.7;
+  font-size: 14px;
+}
+.footer-contact h4, .footer-social h4 {
+  font-size: 17px; margin-bottom: 18px;
+  color: var(--white);
+}
+.footer-contact p, .footer-social p {
+  display: flex; align-items: center;
+  gap: 10px; margin-bottom: 12px;
+  opacity: 0.9; font-size: 14px;
+}
+.footer-contact i, .footer-social i {
+  color: var(--accent); width: 18px;
+}
+.footer-bottom {
+  max-width: 1200px; margin: 40px auto 0;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center; opacity: 0.5;
+  font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .company-content { grid-template-columns: 1fr; }
+  .top-bar { display: none; }
+  .nav-menu {
+    display: none; position: absolute;
+    top: 100%; left: 0; width: 100%;
+    background: var(--white);
+    flex-direction: column; padding: 20px;
+    box-shadow: var(--shadow);
+    border-top: 1px solid var(--border);
+  }
+  .nav-menu.active { display: flex; }
+  .nav-menu a {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-toggle { display: block; }
+  .hero h1 { font-size: 30px; }
+  .hero p { font-size: 16px; }
+  .hero-stats { gap: 30px; }
+  .stat-item h3 { font-size: 24px; }
+  .modal { width: 94%; height: 92vh; }
+  .modal-body { flex-direction: column; }
+  .modal-gallery {
+    flex: 0 0 auto; width: 100%;
+    height: 45vh;
+  }
+  .thumbnail-bar {
+    flex-direction: row; width: 100%;
+    height: 70px; padding: 8px 0;
+  }
+  .thumbnail { height: 100%; width: 60px; }
+  .floating-icons { right: 10px; bottom: 90px; }
+  .floating-icon {
+    width: 28px; height: 28px;
+  }
+  .floating-icon::after { right: 34px; font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 24px; }
+  .hero p { font-size: 15px; }
+  .modal { width: 96%; height: 94vh; }
+  .contact-actions { flex-direction: column; }
+  .top-bar { gap: 15px; font-size: 12px; }
+  .hero-stats { gap: 20px; }
+  .stat-item h3 { font-size: 22px; }
+}
+.swipe-hint {
+  position: absolute; bottom: 15px;
+  left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,0.7);
+  font-size: 12px; display: none;
+}
+@media (hover: none) { .swipe-hint { display: block; } }
+</style>
+</head>
+<body>
+<div class="floating-icons">
+  <a href="https://zalo.me/0369666382" target="_blank"
+     class="floating-icon zalo" data-label="Liên hệ Zalo">
+    <img src="zaloicon.svg.webp" alt="Zalo" style="width:100%; height:100%; object-fit:contain;">
+  </a>
+  <a href="https://www.facebook.com/nam.kieu.357622" target="_blank"
+     class="floating-icon facebook" data-label="Nhắn tin Facebook">
+    <img src="facebookicon.svg.webp" alt="Facebook" style="width:100%; height:100%; object-fit:contain;">
+  </a>
+</div>
+
+<header>
+  <div class="top-bar">
+    <span><i>📞</i> 0369 666 382 - 0369 666 233</span>
+    <span><i>📧</i> ctytnhhthuongmaiquoctenamminh@gmail.com</span>
+    <span><i>🕒</i> 8:00 - 21:00 (Thứ 2 - CN)</span>
+  </div>
+  <nav>
+    <a href="#" class="logo">
+      <img src="StoreLogo.png" alt="Logo Nam Minh">
+      <span>NAM MINH XE ĐẨY</span>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#home">Trang chủ</a></li>
+      <li><a href="#products">Sản phẩm</a></li>
+      <li><a href="#feedback">Khách hàng</a></li>
+      <li><a href="#contact" class="contact-btn">Liên hệ Zalo</a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle">☰</button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Xe Đẩy Trẻ Em Cao Cấp<br>An Toàn - Đáng Yêu - Đẳng Cấp</h1>
+  <p>Chuyên cung cấp xe đẩy cao cấp nhập khẩu chính hãng, thiết kế tinh tế, an toàn tuyệt đối cho bé và tiện lợi cho gia đình.</p>
+  <div class="hero-stats">
+    <div class="stat-item"><h3>10+</h3><p>Năm kinh nghiệm</p></div>
+    <div class="stat-item"><h3>5000+</h3><p>Gia đình tin dùng</p></div>
+    <div class="stat-item"><h3>2</h3><p>Dòng sản phẩm cao cấp</p></div>
+  </div>
+</section>
+
+<section class="company-intro">
+  <div class="section-header">
+    <h2>Về Công Ty TNHH Thương Mại Quốc Tế Nam Minh</h2>
+    <div class="underline"></div>
+    <p>Chất lượng là danh hiệu, sự tin tưởng của khách hàng là mục tiêu</p>
+  </div>
+  <div class="company-content">
+    <div class="company-text">
+      <h3>Tại sao chọn xe đẩy Nam Minh?</h3>
+      <p>Với hơn 10 năm kinh nghiệm trong lĩnh vực cung cấp thiết bị chăm sóc trẻ em, chúng tôi cam kết mang đến những sản phẩm xe đẩy cao cấp nhất, đảm bảo an toàn và sức khỏe cho bé.</p>
+      <p>Tất cả xe đẩy đều được kiểm tra nghiêm ngặt trước khi đưa ra thị trường, đạt tiêu chuẩn quốc tế về an toàn thiết bị trẻ em.</p>
+      <ul class="feature-list">
+        <li><i>✓</i> Chất liệu khung cao cấp, bền bỉ, an toàn cho bé</li>
+        <li><i>✓</i> Hệ thống giảm chấn hiện đại, mượt mà trên mọi địa hình</li>
+        <li><i>✓</i> Thiết kế gọn nhẹ, dễ dàng gấp mở chỉ trong giây lát</li>
+        <li><i>✓</i> Bảo hành chính hãng, hỗ trợ thay thế linh kiện</li>
+        <li><i>✓</i> Tư vấn miễn phí chọn xe phù hợp với từng độ tuổi</li>
+      </ul>
+    </div>
+    <div class="company-image">
+      <img src="StoreLogo.png" alt="Công ty Nam Minh">
+    </div>
+  </div>
+</section>
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2>Sản Phẩm Cao Cấp</h2>
+    <div class="underline"></div>
+    <p>Chọn lựa chiếc xe đẩy lý tưởng cho bé yêu của bạn</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card" onclick="openModal(1)">
+      <div class="product-image">
+        <img src="./Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_1.webp" alt="WELEBAO LIGHT AIR">
+        <div class="product-badge">Mới nhất</div>
+      </div>
+      <div class="product-info">
+        <h3>Xe Đẩy WELEBAO LIGHT AIR</h3>
+        <p>Thiết kế hiện đại, khung nhôm hợp kim siêu nhẹ, dễ dàng di chuyển và gộp gọn.</p>
+        <span class="product-price">5.490.000 đ</span>
+        <a href="#" class="product-btn">Xem chi tiết</a>
+      </div>
+    </div>
+    <div class="product-card" onclick="openModal(2)">
+      <div class="product-image">
+        <img src="./Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_1.webp" alt="SEEDLING">
+        <div class="product-badge">Siêu gọn nhẹ</div>
+      </div>
+      <div class="product-info">
+        <h3>Xe Đẩy SEEDLING Siêu Gọn Nhẹ</h3>
+        <p>Dạng xe kéo siêu gọn, vừa vặn cho gia đình du lịch và di chuyển thành phố.</p>
+        <span class="product-price">4.750.000 đ</span>
+        <a href="#" class="product-btn">Xem chi tiết</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Chi tiết sản phẩm</h2>
+      <button class="close-modal" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-gallery">
+        <button class="carousel-btn prev" onclick="changeImage(-1)">&#10094;</button>
+        <div id="mainImagesContainer"></div>
+        <button class="carousel-btn next" onclick="changeImage(1)">&#10095;</button>
+        <div class="swipe-hint">Vuốt trái/phải để xem ảnh</div>
+        <div class="thumbnail-bar" id="thumbnailBar"></div>
+      </div>
+      <div class="modal-details" id="modalDetails"></div>
+    </div>
+  </div>
+</div>
+<section class="feedback-section" id="feedback">
+  <div class="section-header">
+    <h2>Góp Ý Khách Hàng</h2>
+    <div class="underline"></div>
+    <p>Thật sự hài lòng từ những gia đình đã sử dụng</p>
+  </div>
+  <div class="feedback-grid">
+    <div class="feedback-card">
+      <div class="feedback-rating">★★★★★</div>
+      <div class="feedback-text">"Xe đẩy WELEBAO LIGHT AIR thật sự rất nhẹ, dễ gập lại khi lên xe. Bé ngủ ngon trên xe, mình rất hài lòng!"</div>
+      <div class="feedback-author">
+        <img src="https://i.pravatar.cc/150?img=11" alt="Khách hàng" class="feedback-avatar">
+        <div class="feedback-author-info"><h4>Hà Ngọc Anh</h4><p>TP. Hồ Chí Minh</p></div>
+      </div>
+      <img src="./Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_3.webp" alt="Feedback" class="feedback-image">
+    </div>
+    <div class="feedback-card">
+      <div class="feedback-rating">★★★★★</div>
+      <div class="feedback-text">"SEEDLING siêu gọn nhẹ, vừa vặn cho chuyến đi du lịch với bé. Chất lượng xứng đáng với giá tiền."</div>
+      <div class="feedback-author">
+        <img src="https://i.pravatar.cc/150?img=5" alt="Khách hàng" class="feedback-avatar">
+        <div class="feedback-author-info"><h4>Trần Minh Hoàng</h4><p>Hà Nội</p></div>
+      </div>
+      <img src="./Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_3.webp" alt="Feedback" class="feedback-image">
+    </div>
+    <div class="feedback-card">
+      <div class="feedback-rating">★★★★☆</div>
+      <div class="feedback-text">"Giao hàng nhanh, tư vấn nhiệt tình. Xe rất bền, khung chắc chắn, bé ngồi thoải mái."</div>
+      <div class="feedback-author">
+        <img src="https://i.pravatar.cc/150?img=3" alt="Khách hàng" class="feedback-avatar">
+        <div class="feedback-author-info"><h4>Lê Thị Bảo Trâm</h4><p>Đà Nẵng</p></div>
+      </div>
+      <img src="./Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_5.webp" alt="Feedback" class="feedback-image">
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>NAM MINH XE ĐẨY</h3>
+      <p>Công ty TNHH Thương mại Quốc tế Nam Minh - Chuyên cung cấp xe đẩy trẻ em cao cấp, chính hãng, an toàn và bền bỉ.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Liên hệ</h4>
+      <p><i>📞</i> Hotline: 0369 666 382</p>
+      <p><i>📞</i> Zalo: 0369 666 233</p>
+      <p><i>📧</i> Email: ctytnhhthuongmaiquoctenamminh@gmail.com</p>
+      <p><i>🏠</i> Địa chỉ: Số nhà 163 đường Trung Tâm Xóm Mới, thôn Yên Lạc 1, Hạ Bằng, Hà Nội</p>
+      <p><i>🕒</i> Giờ làm việc: 8:00 - 21:00 (Thứ 2 - Chủ Nhật)</p>
+    </div>
+    <div class="footer-social">
+      <h4>Kết nối</h4>
+      <p><i>💬</i> Zalo: <a href="https://zalo.me/0369666382" target="_blank" style="color:var(--accent); text-decoration:none;">0369 666 382</a></p>
+      <p><i>f</i> Facebook: <a href="https://www.facebook.com/nam.kieu.357622" target="_blank" style="color:var(--accent); text-decoration:none;">/nam.kieu.357622</a></p>
+      <p><i>📍</i> Có thể đến trực tiếp showroom để kiểm tra sản phẩm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Công Ty TNHH Thương Mại Quốc Tế Nam Minh. Bảo lưu mọi quyền lợi.
+  </div>
+</footer>
+<script>
+const products = [
+  {
+    id: 1,
+    name: 'Xe Đẩy WELEBAO LIGHT AIR',
+    price: '5.490.000 đ',
+    images: [
+      './Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_1.webp',
+      './Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_2.webp',
+      './Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_3.webp',
+      './Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_4.webp',
+      './Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_5.webp',
+      './Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_6.webp',
+      './Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_7.webp',
+      './Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_8.webp',
+      './Xe đẩy trẻ em WELEBAO LIGHT AIR/Mau1_9.webp'
+    ],
+    shortDesc: 'Thiết kế hiện đại, khung nhôm hợp kim siêu nhẹ, dễ dàng di chuyển và gộp gọn.',
+    desc: 'Xe đẩy WELEBAO LIGHT AIR là mẫu xe cao cấp với khung nhôm hợp kim siêu nhẹ, hệ thống bánh xe chống chấn, đệm ngồi bông cao cấp thoáng mát. Thiết kế gập chỉ trong vài giây, tiện lợi cho gia đình di chuyển thường xuyên.',
+    specs: {
+      'Trọng lượng': '6.2 kg',
+      'Khung': 'Nhôm hợp kim',
+      'Bánh xe': '4 bánh cao su pu, giảm chấn',
+      'Tuổi trẻ em': '0 - 36 tháng',
+      'Tải trọng tối đa': '25 kg',
+      'Kích thước khi gấp': '75 × 50 × 30 cm',
+      'Màu sắc': 'Đen, Xám, Xanh navy'
+    }
+  },
+  {
+    id: 2,
+    name: 'Xe Đẩy SEEDLING Siêu Gọn Nhẹ',
+    price: '4.750.000 đ',
+    images: [
+      './Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_1.webp',
+      './Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_2.webp',
+      './Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_3.webp',
+      './Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_4.webp',
+      './Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_5.webp',
+      './Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_6.webp',
+      './Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_7.webp',
+      './Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_8.webp',
+      './Xe đẩy trẻ em siêu gọn nhẹ SEEDLING/Mau2_9.webp'
+    ],
+    shortDesc: 'Dạng xe kéo siêu gọn, vừa vặn cho gia đình du lịch và di chuyển thành phố.',
+    desc: 'SEEDLING là mẫu xe đẩy dạng kéo siêu gọn nhẹ, thiết kế hiện đại, dễ dàng gấp lại trong giây lát. Phù hợp cho các chuyến đi du lịch, đi shopping hoặc di chuyển trong thành phố.',
+    specs: {
+      'Trọng lượng': '5.8 kg',
+      'Khung': 'Nhôm hợp kim',
+      'Bánh xe': '4 bánh cao su, xoay 360°',
+      'Tuổi trẻ em': '6 tháng - 4 tuổi',
+      'Tải trọng tối đa': '22 kg',
+      'Kích thước khi gấp': '60 × 40 × 25 cm',
+      'Màu sắc': 'Đen, Be, Xanh pastel'
+    }
+  }
+];
+
+let currentProductIndex = 0;
+let currentImageIndex = 0;
+
+const modalOverlay = document.getElementById('productModal');
+const modalTitle = document.getElementById('modalTitle');
+const mainImagesContainer = document.getElementById('mainImagesContainer');
+const thumbnailBar = document.getElementById('thumbnailBar');
+const modalDetails = document.getElementById('modalDetails');
+
+function openModal(productId) {
+  currentProductIndex = products.findIndex(p => p.id === productId);
+  currentImageIndex = 0;
+  const product = products[currentProductIndex];
+  modalTitle.textContent = product.name;
+  renderGallery();
+  renderDetails(product);
+  modalOverlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function renderGallery() {
+  const product = products[currentProductIndex];
+  mainImagesContainer.innerHTML = product.images.map((img, idx) =>
+    `<img src="${img}" class="main-image ${idx === 0 ? 'active' : ''}" alt="${product.name} ${idx + 1}">`
+  ).join('');
+  thumbnailBar.innerHTML = product.images.map((img, idx) =>
+    `<img src="${img}" class="thumbnail ${idx === 0 ? 'active' : ''}" alt="Thumb ${idx + 1}" onclick="selectImage(${idx})">`
+  ).join('');
+}
+
+function renderDetails(product) {
+  const specsHtml = Object.entries(product.specs).map(([k, v]) =>
+    `<tr><td>${k}</td><td>${v}</td></tr>`
+  ).join('');
+  modalDetails.innerHTML = `
+    <h2>${product.name}</h2>
+    <span class="price">${product.price}</span>
+    <p>${product.shortDesc}</p>
+    <p>${product.desc}</p>
+    <div class="specs">
+      <h4>Thông số kỹ thuật</h4>
+      <table>${specsHtml}</table>
+    </div>
+    <div class="contact-actions">
+      <a href="https://zalo.me/0369666382" target="_blank" class="contact-btn zalo">
+        <span>Z</span> Liên hệ Zalo
+      </a>
+      <a href="https://www.facebook.com/nam.kieu.357622" target="_blank" class="contact-btn facebook">
+        <span>f</span> Nhắn tin Facebook
+      </a>
+    </div>
+  `;
+}
+
+function changeImage(delta) {
+  const product = products[currentProductIndex];
+  currentImageIndex = (currentImageIndex + delta + product.images.length) % product.images.length;
+  updateGallery();
+}
+
+function selectImage(index) {
+  currentImageIndex = index;
+  updateGallery();
+}
+
+function updateGallery() {
+  document.querySelectorAll('.main-image').forEach((img, idx) =>
+    img.classList.toggle('active', idx === currentImageIndex)
+  );
+  document.querySelectorAll('.thumbnail').forEach((thumb, idx) =>
+    thumb.classList.toggle('active', idx === currentImageIndex)
+  );
+}
+
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) closeModal();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+    closeModal();
+  }
+});
+
+let touchStartX = 0;
+let touchEndX = 0;
+const modalGallery = document.querySelector('.modal-gallery');
+modalGallery.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+modalGallery.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  const diff = touchStartX - touchEndX;
+  if (Math.abs(diff) > 50) {
+    changeImage(diff > 0 ? 1 : -1);
+  }
+}, { passive: true });
+
+const mobileToggle = document.getElementById('mobileToggle');
+const navMenu = document.getElementById('navMenu');
+mobileToggle.addEventListener('click', () => {
+  navMenu.classList.toggle('active');
+});
+document.querySelectorAll('.nav-menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    navMenu.classList.remove('active');
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
